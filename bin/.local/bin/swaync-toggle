@@ -1,0 +1,46 @@
+#!/bin/sh
+
+# Toggles for the swaync buttons grid (keep-awake lives in toggle-swayidle)
+
+# swaync-toggle <name>		apply $SWAYNC_TOGGLE_STATE (set by swaync on click)
+# swaync-toggle <name> status   print true/false (whether the button is highlighted)
+# Run by hand without SWAYNC_TOGGLE_STATE, it just flips the current state
+
+name=$1
+
+is_on() {
+	case $name in
+		night) pgrep -x wlsunset >/dev/null ;;
+		wifi)  [ "$(nmcli radio wifi)" = enabled ] ;;
+		bt)    bluetoothctl show | grep -q 'Powered: yes' ;;
+		*)     return 1 ;;
+	esac
+}
+
+if [ "$2" = status ]; then
+	if is_on; then echo true; else echo false; fi
+	exit 0
+fi
+
+want=$SWAYNC_TOGGLE_STATE
+if [ -z "$want" ]; then
+	if is_on; then want=false; else want=true; fi
+fi
+
+case $name in
+	night)
+		if [ "$want" = true ]; then
+			pgrep -x wlsunset >/dev/null || setsid -f "$HOME/.local/bin/night-light" >/dev/null 2>&1
+		else
+			pkill -x wlsunset
+		fi
+		;;
+	wifi)
+		if [ "$want" = true ]; then s=on; else s=off; fi
+		nmcli radio wifi "$s"
+		;;
+	bt)
+		if [ "$want" = true ]; then s=on; else s=off; fi
+		bluetoothctl power "$s" >/dev/null
+		;;
+esac

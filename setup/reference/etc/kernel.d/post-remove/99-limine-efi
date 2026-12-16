@@ -1,0 +1,43 @@
+#!/bin/sh
+VERSION="$2"
+EFI_DIR="/boot/efi/EFI/limine/void"
+
+echo "================================================================="
+echo " Starting Limine Bootloader Post-Remove Hook..."
+echo "================================================================="
+
+# Guard check: Ensure Void passed a version number to clean up
+if [ -z "$VERSION" ]; then
+    echo "[ ERROR ] No kernel version was passed by the system framework."
+    echo "================================================================="
+    exit 1
+fi
+
+echo "[ INFO ] Target kernel version to remove: ${VERSION}"
+
+# Define target paths for files inside the FAT32 EFI partition
+VMLINUZ_TARGET="${EFI_DIR}/vmlinuz-${VERSION}"
+INITRAMFS_TARGET="${EFI_DIR}/initramfs-${VERSION}.img"
+
+# Remove the vmlinuz file from EFI partition if it exists
+if [ -f "$VMLINUZ_TARGET" ]; then
+    echo "[ START ] Deleting vmlinuz from EFI partition..."
+    rm -f "$VMLINUZ_TARGET"
+    echo "[ OK ] Deleted: ${VMLINUZ_TARGET}"
+else
+    echo "[ INFO ] No vmlinuz found on EFI for this version. Skipping."
+fi
+
+# Remove the initramfs file from EFI partition if it exists
+if [ -f "$INITRAMFS_TARGET" ]; then
+    echo "[ START ] Deleting initramfs from EFI partition..."
+    rm -f "$INITRAMFS_TARGET"
+    echo "[ OK ] Deleted: ${INITRAMFS_TARGET}"
+else
+    echo "[ INFO ] No initramfs found on EFI for this version. Skipping."
+fi
+
+echo "================================================================="
+echo " [ SUCCESS ] Cleanup complete for removed kernel ${VERSION}"
+echo "================================================================="
+

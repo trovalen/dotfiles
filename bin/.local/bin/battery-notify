@@ -1,0 +1,36 @@
+#!/bin/sh
+# Low battery notifications for River (or any Wayland session with a notification daemon)
+#   20% -> normal notification
+#   10% -> critical notification (stays until dismissed)
+#    5% -> critical notification, then suspend after 30 s
+# Needs: notify-send (libnotify), elogind (loginctl)
+
+BAT=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)
+[ -n "$BAT" ] || exit 0   # no battery (desktop): nothing to do
+
+warned=100
+
+while :; do
+    cap=$(cat "$BAT/capacity")
+    status=$(cat "$BAT/status")
+
+    if [ "$status" = "Discharging" ]; then
+        if [ "$cap" -le 5 ]; then
+            notify-send -u critical -i battery-empty "Battery at ${cap}%" "Suspending in 30 seconds. Plug in your charger!"
+            sleep 30
+            # only suspend if still unplugged
+            [ "$(cat "$BAT/status")" = "Discharging" ] && loginctl suspend
+            warned=5
+        elif [ "$cap" -le 10 ] && [ "$warned" -gt 10 ]; then
+            notify-send -u critical -i battery-caution "Battery critical: ${cap}%" "Plug in your charger"
+            warned=10
+        elif [ "$cap" -le 20 ] && [ "$warned" -gt 20 ]; then
+            notify-send -u normal -i battery-low "Battery low: ${cap}%"
+            warned=20
+        fi
+    else
+        warned=100   # charging or full: reset the warnings
+    fi
+
+    sleep 60
+done

@@ -1,0 +1,12 @@
+[user]
+	name = Valentin Troquette
+	email = troquette.valentin@gmail.com
+
+[includeIf "gitdir:~/Documents/myFiles/school/"]
+	path = ~/.gitconfig-school
+
+[core]
+	autocrlf = input
+
+[init]
+	defaultBranch = main

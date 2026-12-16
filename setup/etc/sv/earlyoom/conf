@@ -1,0 +1,1 @@
+OPTS="-r 0 --avoid ^(river|rivertile|waybar|swaync|foot|pipewire|wireplumber|Xwayland)$"

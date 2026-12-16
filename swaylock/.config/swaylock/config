@@ -1,0 +1,41 @@
+# Wallpaper
+image=/home/trovalen/Pictures/Wallpapers/lk.png
+scaling=fill
+
+# Indicator
+indicator-radius=60
+indicator-thickness=8
+
+# Font
+font=JetBrains Mono
+font-size=16
+
+# Ring
+ring-color=2a2a2aff
+ring-clear-color=478061ff
+ring-ver-color=5f9c7bff
+ring-wrong-color=bf616aff
+
+# Inside
+inside-color=00000055
+inside-clear-color=00000055
+inside-ver-color=16251dcc
+inside-wrong-color=251616cc
+
+# Highlights
+key-hl-color=7ec699ff
+bs-hl-color=bf616aff
+
+# Text
+text-color=e8f5ecff
+text-ver-color=e8f5ecff
+text-wrong-color=e8f5ecff
+
+# Misc
+separator-color=00000000
+
+# Don't send wrong attempt if empty
+ignore-empty-password
+
+# Equivalent to running with -f, immediately detach from terminal
+daemonize

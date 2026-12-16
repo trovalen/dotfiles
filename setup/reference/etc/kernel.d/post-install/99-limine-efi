@@ -1,0 +1,68 @@
+#!/bin/sh
+EFI_DIR="/boot/efi/EFI/limine/void"
+CFG="/boot/efi/EFI/limine/limine.conf"
+LUKS_UUID="$(blkid -s UUID -o value /dev/nvme0n1p6)"
+
+echo "================================================================="
+echo " Starting Limine Bootloader Post-Install Hook..."
+echo "================================================================="
+
+# Find the actual kernel version from the filename in /boot
+VERSION="$(ls /boot/vmlinuz-* | sed 's|/boot/vmlinuz-||' | sort -V | tail -1)"
+echo "[ INFO ] Detected newest kernel version: ${VERSION}"
+
+# Create the directory in case it doesn't exist
+mkdir -p "$EFI_DIR"
+
+# Attempt to copy files and capture any potential "No space left" errors in a temporary variable
+echo "[ START ] Copying kernel and initramfs files to EFI partition..."
+CP_ERROR=$(cp /boot/vmlinuz-${VERSION} "$EFI_DIR"/ 2>&1 && cp /boot/initramfs-${VERSION}.img "$EFI_DIR"/ 2>&1)
+
+# Check if either copy failed due to lack of space
+if [ $? -ne 0 ] || echo "$CP_ERROR" | grep -q "No space left"; then
+    echo "================================================================="
+    echo " ACTION REQUIRED: EFI Partition is out of space!"
+    echo "================================================================="
+    echo "Your /boot/efi partition is full. Please run the following:"
+    echo ""
+    echo " 1. List old kernels (exluding the one currently running):"
+    echo "    vkpurge list"
+    echo ""
+    echo " 2. Clear old kernels from the EXT4 /boot partition AND from the EFI /boot/efi partition:"
+    echo "    sudo vkpurge rm all"
+    echo ""
+    echo " 3. Re-run this hook script to finish the installation successfully:"
+    echo "    sudo /etc/kernel.d/post-install/99-limine-efi"
+    echo "================================================================="
+    exit 1
+fi
+
+# Print success message once the check passes
+echo "[ OK ] Kernel files copied to EFI partition successfully."
+
+# Write the config
+cat > "$CFG" << EOF
+timeout: no
+default_entry: 1
+
+/Void Linux
+    protocol: linux
+    path: boot():/EFI/limine/void/vmlinuz-${VERSION}
+    cmdline: rd.luks.uuid=${LUKS_UUID} rd.luks.name=${LUKS_UUID}=cryptroot root=/dev/mapper/cryptroot rootflags=subvol=@ rootfstype=btrfs rw quiet
+    module_path: boot():/EFI/limine/void/initramfs-${VERSION}.img
+
+/Windows
+    protocol: efi
+    path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
+EOF
+echo "[ OK ] Limine configuration file written successfully."
+
+# Sign the kernel copy on EFI partition
+sbctl sign /boot/efi/EFI/limine/void/vmlinuz-${VERSION}
+
+# Sign Limine in case it was updated
+sbctl sign /boot/efi/EFI/limine/BOOTX64.EFI
+
+echo "================================================================="
+echo " [ SUCCESS ] Limine completely updated for kernel ${VERSION}"
+echo "================================================================="

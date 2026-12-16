@@ -1,0 +1,204 @@
+/* Import color palette */
+@import "/home/trovalen/.config/theme/colors.css";
+
+* {
+font-family: "JetBrainsMono Nerd Font";
+font-size: 13px;
+border: none;
+min-height: 0;
+}
+
+/* Waybar */
+window#waybar {
+background: @bg;
+color: @fg;
+border-bottom: 1px solid @border;
+}
+
+tooltip {
+background: @bg;
+border: 1px solid #2a2a33;
+color: #e6e6e6;
+}
+
+/* Distro icon */
+#custom-distro {
+color: @fg-muted;
+padding: 10px 0 10px 10px;
+}
+
+/* River window info */
+#window {
+color: @fg-muted;
+font-style: italic;
+padding: 10px;
+}
+
+/* RAM and swap */
+#memory {
+color: @fg-normal;
+min-width: 100px;
+}
+
+/* CPU */
+#cpu {
+color: @fg-normal;
+min-width: 50px;
+}
+
+/* Media player */
+#custom-mpris {
+color: @accent;
+padding: 10px;
+min-width: 220px
+}
+
+#custom-mpris:hover {
+color: @accent-hover;
+}
+
+/* River tags */
+#tags,
+#river-tags {
+background: @bg-alt;
+border-radius: 8px;
+padding: 0 4px;
+}
+
+#tags button,
+#river-tags button {
+color: @fg-dim;
+padding: 0 6px;
+border-radius: 50%;
+background: transparent;
+min-width: 22px;
+min-height: 22px;
+margin: 2px 2px;
+}
+
+#tags button:hover,
+#river-tags button:hover {
+color: @fg-bright;
+background: @bg;
+}
+
+#tags button.occupied,
+#river-tags button.occupied {
+color: @fg-normal;
+}
+
+#tags button.focused,
+#river-tags button.focused {
+background: @accent;
+color: @bg;
+}
+
+#tags button.urgent,
+#river-tags button.urgent {
+background: @danger;
+color: @bg;
+}
+
+/* Clock */
+#clock {
+color: @accent;
+font-weight: 600;
+padding: 10px;
+min-width: 220px;
+}
+
+/* Color picker */
+#custom-colorpicker {
+color: @fg-normal;
+min-width: 40px;
+}
+
+#custom-colorpicker:hover {
+color: @fg-bright;
+}
+
+/* Snip */
+#custom-snip {
+color: @fg-normal;
+min-width: 40px;
+}
+
+#custom-snip:hover {
+color: @fg-bright;
+}
+
+/* Battery */
+#battery {
+color: @fg-normal;
+min-width: 70px;
+}
+
+#battery.warning {
+color: @warning;
+}
+
+#battery.critical {
+color: @danger;
+}
+
+/* Tray */
+#tray {
+color: @fg-normal;
+padding: 10px;
+}
+
+/* Power mode */
+#custom-power {
+color: @fg-normal;
+padding: 10px;
+}
+
+#custom-power:hover {
+color: @fg-bright;
+}
+
+/* Audio */
+#pulseaudio {
+color: @fg-normal;
+padding: 10px;
+}
+
+#pulseaudio.muted {
+color: @danger-hover;
+}
+
+#pulseaudio:hover {
+color: @fg-bright;
+}
+
+#pulseaudio.muted:hover {
+color: @danger-hover;
+}
+
+/* Bluetooth */
+#bluetooth {
+color: @fg-normal;
+padding: 10px;
+}
+
+#bluetooth:hover {
+color: @fg-bright;
+}
+
+#bluetooth.off {
+color: @danger;
+}
+
+/* Network */
+#network {
+color: @fg-normal;
+padding: 10px;
+}
+
+#network:hover {
+color: @fg-bright;
+}
+
+#network.disconnected {
+color: @danger;
+}

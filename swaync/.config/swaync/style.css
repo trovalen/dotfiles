@@ -1,0 +1,342 @@
+/* Import color palette */
+@import url("/home/trovalen/.config/theme/colors.css");
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  box-shadow: none;
+  text-shadow: none;
+  transition: 100ms;
+}
+
+
+/* ---------------- NOTIFICATIONS (popups + control center) ---------------- */
+
+.notification-row,
+.notification-row:hover,
+.notification-row:focus {
+  background: transparent;
+  outline: none;
+}
+
+.notification-background {
+  padding: 4px 0;
+}
+
+.notification {
+  border: 1px solid @border-alt;
+  border-radius: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Popups float over anything: translucent surface like SwayOSD */
+.floating-notifications .notification {
+  background: @surface;
+}
+
+/* Inside the control center the panel is already a surface */
+.control-center .notification {
+  background: @bg-alt;
+}
+
+.notification-default-action,
+.notification-default-action:hover {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+}
+
+.notification-default-action:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.notification-content {
+  background: transparent;
+  padding: 10px;
+}
+
+.notification-content .summary {
+  color: @fg;
+  font-weight: 600;
+}
+
+.notification-content .time {
+  color: @fg-dim;
+  font-size: 11px;
+  margin-right: 24px;
+}
+
+.notification-content .body {
+  color: @fg-normal;
+  margin-top: 4px;
+}
+
+.notification-content .image {
+  border-radius: 6px;
+}
+
+.notification-content progressbar trough {
+  background: @bg;
+  border-radius: 999px;
+  min-height: 4px;
+}
+
+.notification-content progressbar progress {
+  background: @accent;
+  border-radius: 999px;
+  min-height: 4px;
+}
+
+/* Critical: red border + title, no screaming background */
+.notification.critical {
+  border-color: @danger;
+}
+
+.notification.critical .summary {
+  color: @danger;
+}
+
+/* Close button */
+.close-button {
+  background: transparent;
+  color: @fg-muted;
+  border: none;
+  border-radius: 999px;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 8px 8px 0 0;
+  padding: 0;
+}
+
+.close-button:hover {
+  background: @bg;
+  color: @danger-hover;
+}
+
+/* Action buttons ("Reply", "Open", ...) */
+.notification-action {
+  background: @bg;
+  color: @fg-normal;
+  border: 1px solid @border-alt;
+  border-radius: 6px;
+  margin: 0 6px 6px 6px;
+}
+
+.notification-action:hover {
+  color: @fg-bright;
+  border-color: @accent;
+}
+
+/* Inline reply */
+.inline-reply-entry {
+  background: @bg;
+  color: @fg;
+  caret-color: @accent;
+  border: 1px solid @border-alt;
+  border-radius: 6px;
+}
+
+.inline-reply-button {
+  background: @accent;
+  color: @bg;
+  border: none;
+  border-radius: 6px;
+  margin-left: 4px;
+}
+
+/* Grouped notifications header */
+.notification-group-headers {
+  color: @fg-muted;
+}
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+  background: @bg-alt;
+  color: @fg-normal;
+  border: 1px solid @border-alt;
+  border-radius: 999px;
+}
+
+
+/* ---------------- CONTROL CENTER ---------------- */
+
+.control-center {
+  background: @surface;
+  border: 1px solid @border-alt;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.control-center-list-placeholder {
+  color: @fg-dim;
+}
+
+/* Thin scrollbar */
+.control-center scrollbar {
+  background: transparent;
+  border: none;
+}
+
+.control-center scrollbar slider {
+  background: @border-alt;
+  border-radius: 999px;
+  min-width: 4px;
+}
+
+
+/* ---------------- TITLE ---------------- */
+
+.widget-title {
+  margin-bottom: 6px;
+}
+
+.widget-title > label {
+  color: @fg;
+  font-size: 15px;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.widget-title > button {
+  background: @bg-alt;
+  color: @fg-normal;
+  border: 1px solid @border-alt;
+  border-radius: 8px;
+  padding: 2px 10px;
+}
+
+.widget-title > button:hover {
+  color: @danger-hover;
+  border-color: @danger;
+}
+
+
+/* ---------------- BUTTONS GRID ---------------- */
+
+.widget-buttons-grid {
+  background: @bg-alt;
+  border-radius: 8px;
+  padding: 6px;
+  margin-top: 10px;
+}
+
+.widget-buttons-grid button {
+  background: transparent;
+  color: @fg-normal;
+  border: none;
+  border-radius: 8px;
+  min-height: 36px;
+  margin: 2px;
+}
+
+.widget-buttons-grid button label {
+  font-size: 17px;
+}
+
+.widget-buttons-grid button:hover {
+  background: @bg;
+  color: @fg-bright;
+}
+
+.widget-buttons-grid button:checked {
+  background: @accent;
+  color: @bg;
+}
+
+.widget-buttons-grid button:checked label {
+  color: @bg;
+}
+
+.widget-buttons-grid button:checked:hover {
+  background: @accent-hover;
+}
+
+
+/* ---------------- MEDIA PLAYER ---------------- */
+
+.widget-mpris {
+  background: @bg-alt;
+  border-radius: 8px;
+  padding: 6px;
+  margin-top: 10px;
+}
+
+.widget-mpris-player {
+  background: transparent;
+  padding: 6px;
+}
+
+.widget-mpris-title {
+  color: @fg;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.widget-mpris-subtitle {
+  color: @fg-muted;
+}
+
+.widget-mpris button {
+  background: transparent;
+  color: @fg-normal;
+  border: none;
+  border-radius: 999px;
+}
+
+.widget-mpris button:hover {
+  background: @bg;
+  color: @accent;
+}
+
+
+/* ---------------- VOLUME ---------------- */
+
+.widget-volume {
+  background: @bg-alt;
+  color: @fg-normal;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 10px;
+}
+
+.widget-volume label {
+  color: @fg-normal;
+  font-size: 16px;
+}
+
+.widget-volume button {
+  background: transparent;
+  color: @fg-normal;
+  border: none;
+}
+
+.control-center scale trough {
+  background: @bg;
+  border: none;
+  border-radius: 999px;
+  min-height: 4px;
+}
+
+.control-center scale highlight {
+  background: @accent;
+  border: none;
+  border-radius: 999px;
+}
+
+.control-center scale slider {
+  background: @fg;
+  border: none;
+  border-radius: 999px;
+  min-width: 12px;
+  min-height: 12px;
+  margin: -4px;
+}
+
+.control-center scale slider:hover {
+  background: @accent-hover;
+}

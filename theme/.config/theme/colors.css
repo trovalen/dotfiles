@@ -1,0 +1,34 @@
+/* Background */
+@define-color bg #111114;
+@define-color bg-alt #1a1a20;
+
+
+/* Foreground */
+@define-color fg #e6e6e6;
+
+
+/* Borders */
+@define-color border #1c1c22;
+@define-color border-alt #2a2a33;
+
+
+/* Accent */
+@define-color accent #78c48a;
+@define-color accent-hover #a0d8ad;
+
+
+/* Indicators */
+@define-color danger #d16d6d;
+@define-color danger-hover #e39696;
+@define-color warning #e6c07b;
+
+
+/* Opacity variants */
+@define-color fg-dim rgba(255,255,255,0.35);
+@define-color fg-muted rgba(255,255,255,0.55);
+@define-color fg-normal rgba(255,255,255,0.65);
+@define-color fg-bright rgba(255,255,255,0.85);
+
+/* Surfaces (for all floating like SwayOSD, SwayNotificationCenter, ...) */
+@define-color surface rgba(17, 17, 20, 0.95);
+@define-color surface-2 rgba(28, 28, 34, 0.95);

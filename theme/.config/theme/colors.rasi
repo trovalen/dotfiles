@@ -1,0 +1,22 @@
+* {
+    bg:             #111114;
+    bg-alt:         #1a1a20;
+    fg:             #e6e6e6;
+
+    border-col:     #1c1c22;
+    border-col-alt: #2a2a33;
+
+    accent:         #78c48a;
+    accent-hover:   #a0d8ad;
+    danger:         #d16d6d;
+    danger-hover:   #e39696;
+    warning:        #e6c07b;
+
+    fg-dim:         rgba(255,255,255,0.35);
+    fg-muted:       rgba(255,255,255,0.55);
+    fg-normal:      rgba(255,255,255,0.65);
+    fg-bright:      rgba(255,255,255,0.85);
+
+    surface:        rgba(17,17,20,1);
+    surface-2:      rgba(28,28,34,1);
+}

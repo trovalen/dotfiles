@@ -1,0 +1,117 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "spacing": 4,
+
+  "modules-left": ["custom/distro", "river/window"],
+  "modules-center": ["memory", "cpu", "custom/mpris", "river/tags", "clock", "custom/colorpicker", "custom/snip", "battery"],
+  "modules-right": ["tray", "custom/power", "pulseaudio", "bluetooth", "network"],
+
+  "fixed-center": true,
+
+  "custom/distro": {
+    "format": "",
+    "tooltip": false
+  },
+
+  "river/window": {
+    "max-length": 42
+    },
+
+  "river/tags": {
+    "num-tags": 9,
+    "tag-labels": ["1","2","3","4","5","6","7","8","9"]
+  },
+
+  "clock": {
+    "format": " {:%H:%M • %A, %d/%m}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "cpu": {
+    "format": "{usage:3d}",
+    "tooltip-format": "Load: {load}\nCores: {core_frequency}"
+  },
+
+  "memory": {
+    "format": "{percentage:3d}  󰯍{swapPercentage:3d}",
+    "tooltip-format": " RAM\nUsed:       {used:0.1f} GiB\nAvailable:  {avail:0.1f} GiB\nTotal:      {total:0.1f} GiB\n\n󰯍 Swap\nUsed:       {swapUsed:0.1f} GiB\nAvailable:  {swapAvail:0.1f} GiB\nTotal:      {swapTotal:0.1f} GiB"
+  },
+
+  "custom/mpris": {
+    "exec": "~/.config/waybar/mpris.sh",
+    "interval": 1,
+    "return-type": "json",
+    "format": "{}",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl stop"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-icons": ["","","","",""]
+},
+
+  "bluetooth": {
+    "format": "󰂲",
+    "format-on": "󰂯",
+    "format-connected": "󰂱",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "on-click": "foot -e bluetuith"
+  },
+
+  "network": {
+    "format-wifi": "{icon} ",
+    "format-ethernet": "󰈀 ",
+    "format-disconnected": "󰤭 ",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format": "Interface: {ifname}\nIP: {ipaddr}/{cidr}",
+    "tooltip-format-wifi": "Network: {essid}\nInterface: {ifname}\nIP: {ipaddr}/{cidr}\nStrength: {signalStrength}%",
+    "tooltip-format-ethernet": "Interface: {ifname}\nIP: {ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "foot -e nmtui"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume:3d}%",
+    "format-muted": "󰝟 Mute",
+    "format-icons": ["","",""],
+    "scroll-step": 0,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "foot -e pulsemixer"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 4
+  },
+
+  "custom/colorpicker": {
+    "format": "󰈋",
+    "tooltip-format": "Pick a color",
+    "on-click": "hyprpicker -a"
+  },
+
+  "custom/snip": {
+    "format": "󰹑",
+    "tooltip-format": "Screen snip",
+    "on-click": "grim -g \"$(slurp)\" - | wl-copy -t image/png"
+  },
+
+  "custom/power": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/power.sh",
+    "on-click": "~/.config/waybar/power-cycle.sh",
+    "exec-if": "which powerprofilesctl",
+    "signal": 8
+  }
+}

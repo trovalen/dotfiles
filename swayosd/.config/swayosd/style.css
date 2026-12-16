@@ -1,0 +1,24 @@
+/* Import color palette */
+@import "/home/trovalen/.config/theme/colors.css";
+
+window {
+    background: @surface;
+    border: 2px solid @accent;
+    border-radius: 12px;
+
+    padding: 12px;
+}
+
+image {
+     color: @accent;
+}
+
+progressbar trough {
+    background: @surface-2;
+    border-radius: 8px;
+}
+
+progressbar progress {
+    background: @accent;
+    border-radius: 8px;
+}

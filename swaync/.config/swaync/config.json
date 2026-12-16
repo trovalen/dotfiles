@@ -1,0 +1,89 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "top",
+  "control-center-layer": "overlay",
+  "control-center-positionX": "right",
+  "control-center-positionY": "top",
+  "control-center-margin-top": 10,
+  "control-center-margin-bottom": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-left": 0,
+  "control-center-width": 460,
+  "control-center-height": 600,
+  "fit-to-screen": true,
+  "notification-window-width": 400,
+  "notification-icon-size": 40,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "notification-inline-replies": true,
+  "image-visibility": "when-available",
+  "cssPriority": "application",
+  "keyboard-shortcuts": true,
+  "timeout": 10,
+  "timeout-low": 5,
+  "timeout-critical": 0,
+  "transition-time": 100,
+  "hide-on-clear": true,
+  "hide-on-action": false,
+  "script-fail-notify": true,
+  "widgets": [
+    "title",
+    "notifications",
+    "buttons-grid",
+    "mpris",
+    "volume"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "󰎟 Clear"
+    },
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "󰂛",
+          "type": "toggle",
+          "active": false,
+          "command": "swaync-client -d"
+        },
+        {
+          "label": "󰅶",
+          "type": "toggle",
+          "command": "~/.local/bin/toggle-swayidle",
+          "update-command": "~/.local/bin/toggle-swayidle status"
+        },
+        {
+          "label": "󰖔",
+          "type": "toggle",
+          "command": "~/.local/bin/swaync-toggle night",
+          "update-command": "~/.local/bin/swaync-toggle night status"
+        },
+        {
+          "label": "󰖩",
+          "type": "toggle",
+          "command": "~/.local/bin/swaync-toggle wifi",
+          "update-command": "~/.local/bin/swaync-toggle wifi status"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "command": "~/.local/bin/swaync-toggle bt",
+          "update-command": "~/.local/bin/swaync-toggle bt status"
+        }
+      ]
+    },
+    "mpris": {
+      "image-size": 96,
+      "image-radius": 8
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-icon": true,
+      "show-per-app-label": true
+    }
+  }
+}

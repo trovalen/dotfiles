@@ -1,0 +1,9 @@
+# Editor leftovers
+*~
+*.swp
+*.swo
+.#*
+
+# Backups
+*.bak
+*.orig

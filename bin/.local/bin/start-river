@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Get cursor theme and size
+export XCURSOR_THEME="Bibata-Modern-Classic"
+export XCURSOR_SIZE=24
+
+# qt6 theme needed for strawberry (and others ?)
+export QT_QPA_PLATFORMTHEME=qt6ct
+
+# Desktop identity for XDG portals (file pickers, screen sharing, etc.)
+export XDG_CURRENT_DESKTOP=river
+
+# Add ~/.local/bin to PATH
+export PATH="$HOME/.local/bin:$PATH"
+
+exec dbus-run-session river

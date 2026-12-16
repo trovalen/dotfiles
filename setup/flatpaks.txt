@@ -1,0 +1,6 @@
+com.bitwarden.desktop
+com.pokemmo.PokeMMO
+io.github.everestapi.Olympus
+md.obsidian.Obsidian
+org.vinegarhq.Sober
+org.waywallen.waywallen

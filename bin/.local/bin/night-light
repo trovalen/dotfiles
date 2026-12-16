@@ -1,0 +1,4 @@
+#!/bin/sh
+
+# Started by the river init, restarted by swaync-toggle.
+exec wlsunset -l 50.63 -L 5.57

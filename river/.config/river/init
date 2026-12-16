@@ -1,0 +1,258 @@
+#!/bin/sh
+
+# ---------------- LOAD THEME -----------------
+. ~/.config/theme/colors.sh
+
+# ---------------- ENVIRONMENT -----------------
+
+# Push River's environment (WAYLAND_DISPLAY etc.) to D-Bus first, so everything started below (portals, notifications, ...) can see it
+dbus-update-activation-environment --all 2>/dev/null
+
+# Make sure the screenshot folder exists
+mkdir -p "$HOME/Pictures/Screenshots"
+
+# ---------------- KEYBOARD -----------------
+
+# Keyboard layout + enable numlock
+riverctl keyboard-layout -options "numpad:mac" be
+
+# Repeat
+riverctl set-repeat 50 300
+
+# ---------------- AUTOSTART -----------------
+
+# Wallpaper
+riverctl spawn "flatpak run org.waywallen.waywallen --no-ui"
+riverctl spawn "sh -c 'waywallen-layer-shell'"
+
+# Sound
+pipewire &
+wireplumber &
+pipewire-pulse &
+
+# Status bar
+riverctl spawn "sh -c 'waybar'"
+
+# Notification daemon
+swaync &
+
+# Low battery warnings (20%, 10%, suspend at 5% to avoid running out)
+riverctl spawn "$HOME/.local/bin/battery-notify"
+
+# On screen display for volume, brightness
+swayosd-server &
+
+# Polkit agent
+lxqt-policykit-agent &
+
+# XDG portal (needed for file pickers, screen sharing)
+riverctl spawn "sh -c '/usr/libexec/xdg-desktop-portal-gtk & /usr/libexec/xdg-desktop-portal-wlr & sleep 1 && /usr/libexec/xdg-desktop-portal'"
+
+# Auto-lock session after inactivity
+riverctl spawn "$HOME/.local/bin/idle-daemon"
+
+# Don't auto-lock if sound is playing (keep awake for videos, games, ...)
+riverctl spawn "wayland-pipewire-idle-inhibit"
+
+# Blue light filter (automatic for latitude/longitude)
+riverctl spawn "$HOME/.local/bin/night-light"
+
+
+# ---------------- APPEARANCE -----------------
+
+# Colors are set in ~/.config/theme/colors.sh
+
+# Focused window border
+riverctl border-color-focused "0x${ACCENT#\#}"
+
+# Unfocused window border
+riverctl border-color-unfocused "0x${BG_ALT#\#}"
+
+# Urgent window border
+riverctl border-color-urgent "0x${YELLOW#\#}"
+
+# Border width in pixels
+riverctl border-width 1
+
+# Always show border
+riverctl rule-add ssd
+
+# Apply cursor theme (change in ~/.local/bin/start-river)
+riverctl xcursor-theme "$XCURSOR_THEME" "$XCURSOR_SIZE"
+
+
+# ---------------- KEYBINDS -----------------
+
+# Terminal
+riverctl map normal Super Return spawn foot
+
+# Exit River
+riverctl map normal Super+Shift Q exit
+
+# Lock session
+riverctl map normal Super+Control L spawn 'swaylock'
+
+# Close window
+riverctl map normal Super Q close
+
+# App launcher
+riverctl map normal Super Space spawn fuzzel
+
+# File manager
+riverctl map normal Super E spawn nemo
+
+# Start browser
+riverctl map normal Super W spawn firefox
+
+# Screenshot of a region, saved to disk + copied, no empty file if esc
+riverctl map normal Super+Shift S spawn 'g=$(slurp) || exit; f="$HOME/Pictures/Screenshots/snip_$(date +%Y%m%d_%H%M%S).png"; grim -g "$g" -t png "$f" && wl-copy -t image/png < "$f"'
+
+# Screenshot of the whole screen, saved to disk + copied
+riverctl map normal Super S spawn 'f="$HOME/Pictures/Screenshots/fullscreen_$(date +%Y%m%d_%H%M%S).png"; grim -t png "$f" && wl-copy -t image/png < "$f"'
+
+# Open notification center
+riverctl map normal Super N spawn "swaync-client -t"
+
+# Get emoji selector
+riverctl map normal Super Semicolon spawn "rofimoji --hidden-descriptions --selector-args='-kb-row-left Left -kb-row-right Right -kb-move-char-back Control+b -kb-move-char-forward Control+f'"
+
+
+# ---------------- FOCUS -----------------
+
+# Cursor behavior
+riverctl set-cursor-warp on-focus-change # Move cursor to focused window
+
+# Focus window
+riverctl map normal Super J focus-view previous
+riverctl map normal Super K focus-view next
+
+# Move focused window in stack
+riverctl map normal Super+Shift J swap previous
+riverctl map normal Super+Shift K swap next
+
+# Focus output (monitor)
+riverctl map normal Super I focus-output next
+riverctl map normal Super U focus-output previous
+
+# Send window to other output
+riverctl map normal Super+Alt I send-to-output next
+riverctl map normal Super+Alt U send-to-output previous
+
+
+# ---------------- LAYOUT CONTROL -----------------
+
+# Grow/shrink main area ratio
+riverctl map normal Super L send-layout-cmd rivertile "main-ratio +0.05"
+riverctl map normal Super H send-layout-cmd rivertile "main-ratio -0.05"
+
+# Increase/decrease number of windows in main area
+riverctl map normal Super+Shift L send-layout-cmd rivertile "main-count -1"
+riverctl map normal Super+Shift H send-layout-cmd rivertile "main-count +1"
+
+# Toggle float for focused window
+riverctl map normal Super+Control Space toggle-float
+
+# Toggle fullscreen
+riverctl map normal Super F toggle-fullscreen
+
+
+# ---------------- MOUSE -----------------
+
+# Move window
+riverctl map-pointer normal Super BTN_LEFT move-view
+
+# Resize window
+riverctl map-pointer normal Super BTN_RIGHT resize-view
+
+# Toggle float for window
+riverctl map-pointer normal Super BTN_MIDDLE toggle-float
+
+# Focus window on mouse hover
+riverctl focus-follows-cursor normal
+
+# Disable acceleration (use 'flat' profile) and set speed for all mice
+riverctl input '*' accel-profile flat
+riverctl input '*' pointer-accel 0
+
+# Exception for the touchpad ('adaptive' profile)
+riverctl input 'pointer-1739-52759-SYNA32C1:00_06CB:CE17_Touchpad' accel-profile adaptive
+
+
+# ---------------- MEDIA, VOLUME AND BRIGHTNESS -----------------
+
+# Both normal and locked mode so they also work on the lock screen
+for mode in normal locked; do
+	# Volume
+	riverctl map -repeat $mode None XF86AudioRaiseVolume spawn 'swayosd-client --output-volume +2'
+	riverctl map -repeat $mode None XF86AudioLowerVolume spawn 'swayosd-client --output-volume -2'
+	riverctl map $mode None XF86AudioMute spawn 'swayosd-client --output-volume mute-toggle'
+	riverctl map $mode None XF86AudioMicMute spawn 'swayosd-client --input-volume mute-toggle'
+
+	# Brightness
+	riverctl map -repeat $mode None XF86MonBrightnessUp spawn 'swayosd-client --brightness raise'
+	riverctl map -repeat $mode None XF86MonBrightnessDown spawn 'swayosd-client --brightness lower'
+
+	# Media keys
+	riverctl map $mode None XF86AudioPlay spawn 'playerctl play-pause'
+	riverctl map $mode None XF86AudioPause spawn 'playerctl play-pause'
+	riverctl map $mode None XF86AudioNext spawn 'playerctl next'
+	riverctl map $mode None XF86AudioPrev spawn 'playerctl previous'
+done
+
+
+# ---------------- DEVICE -----------------
+
+# Touchpad actions
+riverctl input "pointer-1739-52759-SYNA32C1:00_06CB:CE17_Touchpad" tap enabled
+riverctl input "pointer-1739-52759-SYNA32C1:00_06CB:CE17_Touchpad" natural-scroll enabled
+riverctl input "pointer-1739-52759-SYNA32C1:00_06CB:CE17_Mouse" accel-profile adaptive
+
+
+# ---------------- TAGS -----------------
+
+# Keys of the belgian AZERTY number row: & é " ' ( § è ! ç  = tags 1 to 9
+# Super + key: go to tag
+# Super + Alt + key: send window to tag
+
+i=0
+for key in ampersand eacute quotedbl apostrophe parenleft section egrave exclam ccedilla; do
+	tags=$((1 << i))
+	riverctl map normal Super	$key set-focused-tags	$tags
+	riverctl map normal Super+Alt	$key set-view-tags	$tags
+	i=$((i + 1))
+done
+
+# à (0 key) shows all tags
+all_tags=$(((1 << 32) - 1))
+riverctl map normal Super     agrave set-focused-tags $all_tags
+riverctl map normal Super+Alt agrave set-view-tags    $all_tags
+
+# Jump back to the previously focused tags
+riverctl map normal Super Tab focus-previous-tags
+
+
+# ---------------- WINDOW RULES -----------------
+
+# Float common dialog windows
+riverctl rule-add -app-id 'org.gnome.FileRoller' float
+riverctl rule-add -app-id 'lxqt-policykit-agent' float
+
+# Steam
+# Make EVERY window from the Steam app float
+riverctl rule-add -app-id "steam" float
+
+# Exception: Keep the primary Steam client window tiled
+riverctl rule-add -app-id "steam" -title "Steam" no-float
+
+# Float the Bitwarden Desktop Application
+riverctl rule-add -app-id "Bitwarden" float
+
+
+# ---------------- LAYOUT (keep last) -----------------
+
+# Use rivertile as the layout generator
+riverctl default-layout rivertile
+
+# Master-stack: main window on the left, stack on the right
+# "exec" replaces this script with rivertile, so nothing after this line runs
+exec rivertile -view-padding 2 -outer-padding 2 -main-location left -main-count 1 -main-ratio 0.5

@@ -1,0 +1,8 @@
+[Default Applications]
+x-scheme-handler/jetbrains=jetbrainsd.desktop
+image/png=firefox.desktop
+application/pdf=firefox.desktop
+
+[Added Associations]
+image/png=mpv.desktop;firefox.desktop;
+application/pdf=firefox.desktop;

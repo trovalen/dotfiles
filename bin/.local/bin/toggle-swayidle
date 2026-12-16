@@ -1,0 +1,26 @@
+#!/bin/sh
+
+
+# Keep-awake toggle
+# Button lit = swayidle stopped = screen stays awake
+
+# toggle-swayidle		flip (or apply $SWAYNC_TOGGLE_STATE when clicked in swaync)
+# toggle-swayidle status	print true/false so swaync shows the right state
+
+awake() { ! pgrep -x swayidle >/dev/null; }
+
+if [ "$1" = status ]; then
+	if awake; then echo true; else echo false; fi
+	exit 0
+fi
+
+want=$SWAYNC_TOGGLE_STATE
+if [ -z "$want" ]; then
+	if awake; then want=false; else want=true; fi
+fi
+
+if [ "$want" = true ]; then
+	pkill -x swayidle
+elif ! pgrep -x swayidle >/dev/null; then
+	setsid -f "$HOME/.local/bin/idle-daemon" >/dev/null 2>&1
+fi

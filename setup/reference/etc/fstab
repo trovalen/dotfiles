@@ -1,0 +1,19 @@
+#
+# See fstab(5).
+#
+# <file system>					<dir>			<type>		<options>				<dump>	<pass>
+tmpfs						/tmp			tmpfs		defaults,nosuid,nodev   		0       0
+
+# Root subvolume
+UUID=c01b243d-b617-4edb-bc1a-29ed6a733b72	/			btrfs		subvol=@,compress=zstd,noatime		0	0
+
+# Home subvolume
+UUID=c01b243d-b617-4edb-bc1a-29ed6a733b72	/home			btrfs		subvol=@home,compress=zstd,noatime	0	0
+
+# Boot partition
+UUID=83d2dd90-1879-4779-8279-79e9ffa076c0	/boot			ext4		defaults,noatime			0	2
+
+# EFI partition
+UUID=92E0-DD52					/boot/efi		vfat		defaults,noatime			0	2
+UUID=c01b243d-b617-4edb-bc1a-29ed6a733b72  /mnt/btrfs-root  btrfs  subvolid=5,compress=zstd,noatime  0 0
+UUID=c01b243d-b617-4edb-bc1a-29ed6a733b72  /var/log  btrfs  subvol=@log,compress=zstd,noatime  0 0

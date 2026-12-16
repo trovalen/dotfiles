@@ -1,0 +1,73 @@
+configuration {
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+/* Throw away rofi's default theme so nothing leaks through */
+@theme "/dev/null"
+@import "~/.config/theme/colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @fg-normal;
+    spacing:          0;
+}
+
+window {
+    width:            460px;
+    background-color: @surface;
+    border:           1px;
+    border-color:     @border-col-alt;
+    border-radius:    8px;
+    padding:          10px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing:  10px;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    background-color: @bg-alt;
+    border-radius:    8px;
+    padding:          8px 10px;
+    spacing:          8px;
+}
+
+prompt { text-color: @accent; }
+
+entry {
+    text-color:        @fg;
+    placeholder:       "Search…";
+    placeholder-color: @fg-dim;
+}
+
+/* Grid, so your Left/Right row keybinds actually make sense */
+listview {
+    columns:       8;
+    lines:         5;
+    fixed-height:  true;
+    fixed-columns: true;
+    scrollbar:     false;
+    spacing:       4px;
+}
+
+element {
+    padding:       6px 0;
+    border:        1px;
+    border-color:  transparent;
+    border-radius: 8px;
+}
+
+element selected {
+    background-color: @bg-alt;
+    border-color:     @accent;
+}
+
+element-text {
+    font:             "JetBrainsMono Nerd Font 18";
+    horizontal-align: 0.5;
+    text-color:       inherit;
+}
+
+message, textbox { text-color: @fg-muted; }
