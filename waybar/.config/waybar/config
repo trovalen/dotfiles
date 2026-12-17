@@ -30,8 +30,9 @@
   },
 
   "cpu": {
+    "interval": 2,
     "format": "{usage:3d}",
-    "tooltip-format": "Load: {load}\nCores: {core_frequency}"
+    "tooltip-format": " CPU\nC00: {usage0:3d}%   C08: {usage8:3d}%\nC01: {usage1:3d}%   C09: {usage9:3d}%\nC02: {usage2:3d}%   C10: {usage10:3d}%\nC03: {usage3:3d}%   C11: {usage11:3d}%\nC04: {usage4:3d}%   C12: {usage12:3d}%\nC05: {usage5:3d}%   C13: {usage13:3d}%\nC06: {usage6:3d}%   C14: {usage14:3d}%\nC07: {usage7:3d}%   C15: {usage15:3d}%"
   },
 
   "memory": {
