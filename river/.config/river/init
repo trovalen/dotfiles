@@ -69,7 +69,7 @@ riverctl border-color-focused "0x${ACCENT#\#}"
 riverctl border-color-unfocused "0x${BG_ALT#\#}"
 
 # Urgent window border
-riverctl border-color-urgent "0x${YELLOW#\#}"
+riverctl border-color-urgent "0x${WARNING#\#}"
 
 # Border width in pixels
 riverctl border-width 1
