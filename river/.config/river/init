@@ -57,6 +57,9 @@ riverctl spawn "wayland-pipewire-idle-inhibit"
 # Blue light filter (automatic for latitude/longitude)
 riverctl spawn "$HOME/.local/bin/night-light"
 
+# Prepare the blurred lock screen image once the wallpaper is up (wait 10 sec for waywallen)
+riverctl spawn "sh -c 'sleep 10 && lockscreen --refresh'"
+
 
 # ---------------- APPEARANCE -----------------
 
@@ -90,7 +93,7 @@ riverctl map normal Super Return spawn foot
 riverctl map normal Super+Shift Q exit
 
 # Lock session
-riverctl map normal Super+Control L spawn 'swaylock'
+riverctl map normal Super+Control L spawn lockscreen
 
 # Close window
 riverctl map normal Super Q close

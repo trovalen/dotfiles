@@ -5,5 +5,5 @@ exec swayidle -w \
 	timeout 300  'swaylock -f' \
 	timeout 600  'wlopm --off \*' resume 'wlopm --on \*' \
 	timeout 1200 'loginctl suspend' \
-	before-sleep 'swaylock -f' \
-	lock         'swaylock -f'
+	before-sleep 'lockscreen' \
+	lock         'lockscreen' &

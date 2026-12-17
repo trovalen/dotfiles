@@ -1,0 +1,82 @@
+#!/bin/sh
+
+
+# Lock the screen instantly with a blurred wallpaper and the colors from
+# ~/.config/theme/colors.sh.
+
+# lockscreen		lock now (uses the cached blurred wallpaper)
+# lockscreen --refresh	re-take the blurred wallpaper and put it in cache
+#
+# The blurred image is cached in ~/.cache/lockscreen.png
+# It's refreshed at login in River init or manually with --refresh
+
+CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/lockscreen.png"
+
+refresh() {
+	tmp="$CACHE.tmp"
+	# Show an empty tag for a moment so only the wallpaper is visible
+	riverctl set-focused-tags $((1 << 31))
+	sleep 0.15
+	# Shrink, blur and scale back up
+	grim -t ppm - | magick ppm:- -resize 20% -blur 0x3 -resize 500% "$tmp"
+	riverctl focus-previous-tags
+	# Only replace the cache if the new image is valid, can fail otherwise
+	[ -s "$tmp" ] && mv -f "$tmp" "$CACHE" || rm -f "$tmp"
+}
+
+if [ "$1" = "--refresh" ]; then
+	mkdir -p "$(dirname "$CACHE")"
+	refresh
+	exit 0
+fi
+
+# Already locked (for example when idle lock, then lid closed), so nothing to do
+pgrep -x swaylock >/dev/null && exit 0
+
+. "$HOME/.config/theme/colors.sh"
+
+# convert "#78c48a" + alpha "ff" to "78c48aff" to adapt the same colors config to swaylock and not add another one
+c() { printf '%s%s' "${1#\#}" "${2:-ff}"; }
+NONE="00000000"
+
+if [ -s "$CACHE" ]; then
+	BACKGROUND="--image=$CACHE"
+else
+	# Shoudl'nt happen but if there's no cached image yet, use the theme color as backup
+	# BACKGROUND="--color=$(c "$BG")"
+fi
+
+exec swaylock --daemonize "$BACKGROUND" \
+	--ring-color="$(c "$BORDER_ALT")" \
+	--ring-clear-color="$(c "$ACCENT")" \
+	--ring-ver-color="$(c "$ACCENT")" \
+	--ring-wrong-color="$(c "$DANGER")" \
+	--ring-caps-lock-color="$(c "$WARNING")" \
+	\
+	--inside-color="$(c "$BG" 88)" \
+	--inside-clear-color="$(c "$BG" 88)" \
+	--inside-ver-color="$(c "$BG" cc)" \
+	--inside-wrong-color="$(c "$BG" cc)" \
+	--inside-caps-lock-color="$(c "$BG" 88)" \
+	\
+	--key-hl-color="$(c "$ACCENT_HOVER")" \
+	--bs-hl-color="$(c "$DANGER")" \
+	--caps-lock-key-hl-color="$(c "$WARNING")" \
+	--caps-lock-bs-hl-color="$(c "$DANGER")" \
+	\
+	--text-color="$(c "$FG")" \
+	--text-clear-color="$(c "$FG")" \
+	--text-ver-color="$(c "$FG")" \
+	--text-wrong-color="$(c "$FG")" \
+	--text-caps-lock-color="$(c "$WARNING")" \
+	\
+	--line-color="$NONE" \
+	--line-clear-color="$NONE" \
+	--line-ver-color="$NONE" \
+	--line-wrong-color="$NONE" \
+	--line-caps-lock-color="$NONE" \
+	--separator-color="$NONE" \
+	\
+	--layout-bg-color="$NONE" \
+	--layout-border-color="$NONE" \
+	--layout-text-color="$(c "$FG")"
