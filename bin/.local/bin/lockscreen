@@ -43,7 +43,7 @@ if [ -s "$CACHE" ]; then
 	BACKGROUND="--image=$CACHE"
 else
 	# Shoudl'nt happen but if there's no cached image yet, use the theme color as backup
-	# BACKGROUND="--color=$(c "$BG")"
+	BACKGROUND="--color=$(c "$BG")"
 fi
 
 exec swaylock --daemonize "$BACKGROUND" \
