@@ -1,0 +1,3 @@
+node_blacklist = [
+  { name = "qemu-system-x86_64" },
+]
