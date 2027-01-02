@@ -2,7 +2,7 @@
 
 # If any output is currently powered off, turn it back on first
 if wlopm | grep -q "off"; then
-	wlopm --on "*"
+	wlopm --on "eDP-1"
 else
 	swayosd-client --brightness raise
 fi
