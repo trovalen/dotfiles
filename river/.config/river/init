@@ -192,8 +192,8 @@ for mode in normal locked; do
 	riverctl map $mode None XF86AudioMicMute spawn 'swayosd-client --input-volume mute-toggle'
 
 	# Brightness
-	riverctl map -repeat $mode None XF86MonBrightnessUp spawn 'swayosd-client --brightness raise'
-	riverctl map -repeat $mode None XF86MonBrightnessDown spawn 'swayosd-client --brightness lower'
+	riverctl map -repeat $mode None XF86MonBrightnessUp spawn '$HOME/.local/bin/brightness-up'
+	riverctl map -repeat $mode None XF86MonBrightnessDown spawn '$HOME/.local/bin/brightness-down'
 
 	# Media keys
 	riverctl map $mode None XF86AudioPlay spawn 'playerctl play-pause'

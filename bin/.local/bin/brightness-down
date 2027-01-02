@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# Read current brightness percentage from sysfs
+bl=$(ls -d /sys/class/backlight/* | head -n 1)
+cur=$(cat "$bl/brightness")
+max=$(cat "$bl/max_brightness")
+
+# If already at 0 (or 1% / raw minimum), cut display power with wlopm
+if [ "$cur" -le 0 ] || [ $((cur * 100 / max)) -eq 0 ]; then
+	wlopm --off "*"
+else
+	swayosd-client --brightness lower
+fi
